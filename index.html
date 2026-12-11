@@ -1,0 +1,1689 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!--
+  ╔══════════════════════════════════════════════════════════════╗
+  ║  BISUTERÍA MARÍA PADILLA — Catálogo web                       ║
+  ║  Un solo archivo: HTML + CSS + JavaScript (sin frameworks).   ║
+  ║  Lo que más vas a querer cambiar está en:                     ║
+  ║    1) Los <meta> de abajo (título y vista previa).           ║
+  ║    2) Las variables de color en :root (sección CSS).          ║
+  ║    3) El objeto CONFIG al principio del <script> principal.   ║
+  ╚══════════════════════════════════════════════════════════════╝
+-->
+<title>Bisutería María Padilla</title>
+<meta name="description" content="Bisutería y accesorios con alma y pasión. Aros, collares, pulseras y anillos. Pedí por WhatsApp, envíos a todo el país.">
+<meta name="theme-color" content="#ffffff">
+
+<!-- Vista previa al compartir (WhatsApp, Facebook, etc.).
+     La imagen va con la dirección completa porque WhatsApp no acepta rutas relativas acá.
+     Si cambia la dirección de la página, actualizala. -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rosario0227.github.io/bisuteria-maria-padilla/">
+<meta property="og:title" content="Bisutería María Padilla">
+<meta property="og:description" content="Bisutería con alma y pasión. Mirá el catálogo y pedí por WhatsApp.">
+<meta property="og:image" content="https://rosario0227.github.io/bisuteria-maria-padilla/og-imagen.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- Favicon con el diamante -->
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<!-- Tipografías de Google Fonts: Fraunces (títulos, serif como el logo) y DM Sans (textos) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+
+<style>
+/* ================================================================
+   1) COLORES Y MEDIDAS — cambiá acá y se actualiza toda la página
+   ================================================================ */
+:root{
+  --rubi:            #C8102E;   /* acento principal: categoría activa, puntitos */
+  --rubi-oscuro:     #9E0B23;
+  --negro:           #111111;   /* textos, botones, nombre de la marca */
+  --dorado:          #C9A86A;   /* bordes finos, separadores, etiquetas de material */
+  --dorado-suave:    rgba(201,168,106,.45);
+  --champagne:       #F3EBDD;   /* fondos claros (portada, mientras cargan las fotos) */
+  --blanco:          #FFFFFF;
+  --gris-fondo:      #FAF8F5;   /* fondo general */
+  --gris-texto:      #6E6862;   /* textos secundarios */
+  --gris-linea:      #ECE6DC;
+
+  --fuente-titulos:  'Fraunces', Georgia, 'Times New Roman', serif;
+  --fuente-texto:    'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --radio:           18px;
+  --radio-chico:     12px;
+  --sombra:          0 6px 22px rgba(17,17,17,.06), 0 1px 3px rgba(17,17,17,.04);
+  --ancho-max:       1120px;
+  color-scheme: light;
+}
+
+/* ================================================================
+   2) BASE
+   ================================================================ */
+*,*::before,*::after{ box-sizing:border-box; }
+html{ -webkit-text-size-adjust:100%; }
+body{
+  margin:0; background:var(--gris-fondo); color:var(--negro);
+  font-family:var(--fuente-texto); font-size:15px; line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+img{ display:block; max-width:100%; }
+a{ color:inherit; text-decoration:none; }
+button{ font:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer; }
+svg{ display:block; }
+.oculto{ display:none !important; }
+.sr{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+:focus-visible{ outline:2px solid var(--rubi); outline-offset:2px; }
+.contenedor{ width:100%; max-width:var(--ancho-max); margin:0 auto; padding:0 16px; }
+
+/* Íconos (SVG inline) */
+.ico{ width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+.ico-lleno{ fill:currentColor; stroke:none; }
+
+/* ================================================================
+   3) HEADER (fijo arriba, línea dorada fina)
+   ================================================================ */
+.hdr{
+  position:sticky; top:0; z-index:40; background:var(--blanco);
+  border-bottom:1px solid var(--dorado-suave);
+}
+.hdr-fila{ display:flex; align-items:center; justify-content:space-between; gap:12px; height:64px; }
+.marca{ display:flex; align-items:center; gap:10px; min-width:0; }
+.marca-diamante{ width:26px; height:auto; flex:none; }
+.marca-diamante svg{ width:26px; height:21px; }
+.marca-nombre{
+  font-family:var(--fuente-titulos); font-weight:700; color:var(--negro);
+  font-size:15px; line-height:1.1; letter-spacing:-.01em;
+  display:flex; gap:.28em; white-space:nowrap;   /* una sola línea, chica (el nombre grande está en la portada) */
+}
+.hdr-acciones{ display:flex; align-items:center; gap:4px; }
+.btn-ico{
+  position:relative; width:42px; height:42px; border-radius:50%;
+  display:grid; place-items:center; transition:background .2s;
+}
+.btn-ico:hover{ background:var(--champagne); }
+.contador{
+  position:absolute; top:4px; right:3px; min-width:17px; height:17px; padding:0 4px;
+  border-radius:9px; background:var(--rubi); color:#fff; font-size:10.5px; font-weight:700;
+  display:grid; place-items:center; line-height:1;
+}
+
+/* Barra principal: fina, debajo de la portada.
+   A la izquierda, "envíos" mientras se ve la portada; la marca aparece cuando la portada sale de pantalla. */
+#hdr-principal .hdr-fila{ height:50px; }
+.hdr-izq{ display:grid; grid-template-columns:minmax(0, 1fr); align-items:center; min-width:0; flex:1; }
+.hdr-izq > *{ grid-area:1 / 1; transition:opacity .3s ease, transform .3s ease; }
+/* Mensajes que rotan (columna "mensajes_barra" de config): uno por vez, siempre en un renglón */
+.hdr-msjs{ position:relative; height:20px; overflow:hidden; }
+.hdr-msj{
+  position:absolute; inset:0; line-height:20px;
+  font-size:12px; letter-spacing:.03em; color:var(--gris-texto);
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  transition:opacity .5s ease, transform .5s ease;
+}
+.hdr-msj.entra{ opacity:0; transform:translateY(100%); }   /* entra desde abajo */
+.hdr-msj.sale{ opacity:0; transform:translateY(-100%); }   /* sale hacia arriba */
+#hdr-principal .marca{ opacity:0; transform:translateY(6px); pointer-events:none; }
+#hdr-principal.con-marca .marca{ opacity:1; transform:none; pointer-events:auto; }
+#hdr-principal.con-marca .hdr-msjs{ opacity:0; transform:translateY(-6px); }
+@media (prefers-reduced-motion:reduce){ .hdr-izq > *, .hdr-msj{ transition:none; } }
+
+/* Buscador desplegable */
+.buscador{ display:flex; align-items:center; gap:8px; padding:0 0 12px; }
+.buscador-caja{
+  flex:1; display:flex; align-items:center; gap:8px; height:44px; padding:0 14px;
+  border:1px solid var(--dorado-suave); border-radius:999px; background:var(--gris-fondo);
+}
+.buscador-caja .ico{ width:18px; height:18px; color:var(--gris-texto); flex:none; }
+.buscador input{
+  flex:1; min-width:0; border:0; outline:0; background:transparent; font:inherit; font-size:16px; color:var(--negro);
+}
+.buscador input::-webkit-search-cancel-button{ display:none; }
+.link-texto{ font-size:14px; font-weight:500; color:var(--gris-texto); padding:8px 4px; }
+
+/* Header del detalle: flecha · marca al centro · corazón */
+.hdr-detalle .hdr-fila{ display:grid; grid-template-columns:42px 1fr 42px; }
+.hdr-detalle .marca{ justify-content:center; }
+.hdr-detalle .marca-nombre{ font-size:14px; }
+.hdr-detalle .marca-diamante, .hdr-detalle .marca-diamante svg{ width:28px; }
+
+/* Aviso de modo demostración */
+.aviso-demo{
+  background:var(--negro); color:#f3ebdd; font-size:12.5px; text-align:center; padding:7px 16px;
+}
+.aviso-demo b{ color:var(--dorado); }
+
+/* ================================================================
+   4) PORTADA (hero)
+   ================================================================ */
+.hero{
+  position:relative; overflow:hidden;
+  padding:20px 20px;
+  background:
+    radial-gradient(120% 70% at 50% 0%, rgba(255,255,255,.75), transparent 60%),
+    radial-gradient(60% 50% at 0% 100%, rgba(201,168,106,.22), transparent 70%),
+    radial-gradient(60% 50% at 100% 90%, rgba(200,16,46,.07), transparent 70%),
+    var(--champagne);
+  border-bottom:1px solid var(--dorado-suave);
+}
+/* Textura suave tipo papel (ruido SVG muy sutil) */
+.hero::before{
+  content:""; position:absolute; inset:0; pointer-events:none; opacity:.35; mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .45 0 0 0 0 .3 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.hero > *{ position:relative; }
+/* Franja en fila: logo a la izquierda, textos a la derecha (también en celular) */
+.hero-fila{
+  display:flex; align-items:center; gap:18px;
+  max-width:700px; margin:0 auto; width:fit-content;
+}
+.hero-textos{ min-width:0; text-align:left; }
+.hero-logo{
+  width:80px; flex:none; aspect-ratio:1; border-radius:50%;
+  outline:1px solid var(--dorado); outline-offset:4px;
+  box-shadow:0 10px 22px -8px rgba(110,80,30,.38), 0 2px 6px rgba(110,80,30,.12);
+  background:var(--champagne);
+}
+.hero-logo .logo-reemplazo{ font-size:26px; }
+.pie-logo .logo-reemplazo{ font-size:26px; }
+.hero-logo img, .hero-logo .logo-reemplazo{ width:100%; height:100%; border-radius:50%; object-fit:cover; }
+.logo-reemplazo{
+  display:grid; place-items:center; background:var(--champagne); border:3px solid var(--dorado);
+  font-family:var(--fuente-titulos); font-weight:700; color:var(--rubi);
+}
+.hero-nombre{
+  font-family:var(--fuente-titulos); font-weight:700; font-size:22px;
+  line-height:1.05; letter-spacing:-.015em; margin:0;
+}
+.separador{
+  display:flex; align-items:center; justify-content:center; gap:10px; margin:16px auto 12px; color:var(--rubi);
+}
+.separador::before, .separador::after{ content:""; width:46px; height:1px; background:var(--dorado); }
+.separador svg{ width:14px; height:12px; }
+/* En la franja el separador va alineado a la izquierda: diamante + línea */
+.hero .separador{ justify-content:flex-start; gap:7px; margin:7px 0 5px; }
+.hero .separador::before{ display:none; }
+.hero .separador::after{ width:40px; }
+.hero .separador svg{ width:11px; height:9px; }
+.hero-frase{
+  font-family:var(--fuente-titulos); font-style:italic; font-weight:600;
+  font-size:14px; line-height:1.3; color:#3b3532; margin:0;
+}
+
+/* ================================================================
+   5) BOTONES
+   ================================================================ */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:9px;
+  height:48px; padding:0 26px; border-radius:999px;
+  background:var(--negro); color:#fff; font-weight:500; font-size:15px; letter-spacing:.01em;
+  transition:transform .15s, background .2s;
+}
+.btn:hover{ background:#2a2523; }
+.btn:active{ transform:scale(.98); }
+.btn .ico{ width:20px; height:20px; }
+.btn-ancho{ width:100%; }
+.btn-borde{ background:transparent; color:var(--negro); border:1px solid var(--negro); }
+.btn-borde:hover{ background:var(--negro); color:#fff; }
+.btn[disabled], .btn.deshabilitado{ background:#cfc9c2; color:#fff; pointer-events:none; }
+
+/* ================================================================
+   6) CATEGORÍAS (círculos tipo historias de Instagram)
+   ================================================================ */
+.cats{
+  display:flex; gap:14px; overflow-x:auto; padding:18px 16px 10px; margin:0 -16px;
+  scroll-snap-type:x proximity; scrollbar-width:none; -webkit-overflow-scrolling:touch;
+}
+.cats::-webkit-scrollbar{ display:none; }
+.cat{ flex:none; width:74px; text-align:center; scroll-snap-align:start; }
+.cat-anillo{
+  width:72px; height:72px; margin:0 auto; border-radius:50%; padding:3px;
+  border:1.5px solid var(--dorado-suave); transition:border-color .2s, transform .2s;
+}
+.cat:hover .cat-anillo{ transform:translateY(-2px); }
+.cat-foto{
+  width:100%; height:100%; border-radius:50%; overflow:hidden; background:var(--champagne);
+  display:grid; place-items:center;
+}
+.cat-foto img{ width:100%; height:100%; object-fit:cover; }
+.cat-inicial{ font-family:var(--fuente-titulos); font-weight:700; font-size:26px; color:var(--rubi); }
+.cat-nombre{
+  display:block; margin-top:7px; font-size:12.5px; color:var(--gris-texto);
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.cat.activa .cat-anillo{ border:2.5px solid var(--rubi); padding:2.5px; }
+.cat.activa .cat-nombre{ color:var(--negro); font-weight:700; }
+
+/* ================================================================
+   7) BANNER "NUEVA COLECCIÓN"
+   ================================================================ */
+.banner{
+  position:relative; display:block; overflow:hidden; border-radius:var(--radio);
+  aspect-ratio:16/10; margin:8px 0 22px; background:var(--champagne);
+  border:1px solid var(--dorado-suave); box-shadow:var(--sombra);
+}
+.banner img{ width:100%; height:100%; object-fit:cover; transition:transform .6s; }
+.banner:hover img{ transform:scale(1.03); }
+.banner-capa{
+  position:absolute; inset:0; display:flex; flex-direction:column; justify-content:flex-end; align-items:flex-start;
+  padding:18px; background:linear-gradient(180deg, transparent 35%, rgba(17,17,17,.72));
+  color:#fff;
+}
+.banner.sin-foto .banner-capa{ background:none; color:var(--negro); justify-content:center; }
+.banner-texto{
+  font-family:var(--fuente-titulos); font-weight:700; font-size:clamp(20px, 5.6vw, 30px);
+  line-height:1.12; margin:10px 0 0; max-width:22ch;
+}
+
+/* ================================================================
+   8) ETIQUETAS
+   ================================================================ */
+.etiquetas{ display:flex; flex-wrap:wrap; gap:6px; }
+.et{
+  display:inline-flex; align-items:center; height:24px; padding:0 10px; border-radius:999px;
+  font-size:11.5px; font-weight:500; letter-spacing:.02em; white-space:nowrap;
+}
+.et-material{ border:1px solid var(--dorado); color:#7a5f2c; background:#fffdf8; }
+.et-coleccion{ background:var(--rubi); color:#fff; font-weight:700; letter-spacing:.12em; font-size:11px; height:26px; }
+.et-agotado{ background:#e9e5e0; color:#5d5750; font-weight:700; }
+
+/* ================================================================
+   9) TÍTULOS DE SECCIÓN
+   ================================================================ */
+.seccion-titulo{
+  display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin:6px 0 14px;
+}
+.seccion-titulo h2{
+  font-family:var(--fuente-titulos); font-weight:700; font-size:24px; margin:0; letter-spacing:-.01em;
+}
+.seccion-titulo small{ color:var(--gris-texto); font-size:13px; white-space:nowrap; }
+
+/* ================================================================
+   10) GALERÍAS (scroll-snap de CSS: deslizamiento táctil nativo)
+   ================================================================ */
+.gal{ position:relative; }
+.gal-pista{
+  display:flex; gap:8px; overflow-x:auto; scroll-snap-type:x mandatory;
+  scrollbar-width:none; -webkit-overflow-scrolling:touch; overscroll-behavior-x:contain;
+}
+.gal-pista::-webkit-scrollbar{ display:none; }
+.gal-item{
+  flex:none; width:100%; aspect-ratio:1/1; scroll-snap-align:start;
+  border-radius:var(--radio-chico); overflow:hidden; background:var(--champagne);
+}
+.gal-item a{ display:block; height:100%; }
+.gal-item img{ width:100%; height:100%; object-fit:cover; }
+.gal-1 .gal-item, .gal-tarjeta.gal-1 .gal-item{ width:100%; }
+/* Tarjeta grande: 2 fotos lado a lado */
+.gal-tarjeta .gal-item{ width:calc(50% - 4px); }
+/* Detalle: una foto por vez a todo el ancho (las flechas, el contador y los puntitos indican que hay más) */
+.gal-detalle .gal-pista{ gap:32px; padding:0 16px; scroll-padding:0 16px; }   /* gap > padding: no asoma la foto siguiente */
+.gal-detalle .gal-item{ width:100%; border-radius:var(--radio); }
+.gal-detalle .gal-ant{ left:24px; } .gal-detalle .gal-sig{ right:24px; }
+.gal-detalle .gal-contador{ right:24px; top:10px; }
+/* Puntitos */
+.puntos{ display:flex; justify-content:center; gap:6px; padding-top:10px; }
+.punto{ display:block;
+  width:6px; height:6px; border-radius:3px; background:#d8cfc2; transition:width .25s, background .25s;
+}
+.punto.activo{ width:18px; background:var(--rubi); }
+.punto-btn{ padding:4px 0; }
+/* Flechas ‹ › y contador "1/4" sobre la foto */
+.gal-marco{ position:relative; }
+.gal-flecha{
+  position:absolute; top:50%; z-index:2; width:36px; height:36px; margin-top:-18px; border-radius:50%;
+  display:grid; place-items:center; background:rgba(255,255,255,.82); color:var(--negro);
+  box-shadow:0 2px 10px rgba(0,0,0,.18); transition:opacity .2s, background .2s, transform .15s;
+}
+.gal-flecha:hover{ background:#fff; }
+.gal-flecha:active{ transform:scale(.92); }
+.gal-flecha .ico{ width:18px; height:18px; stroke-width:2.2; }
+.gal-ant{ left:8px; }
+.gal-sig{ right:8px; }
+.gal-sig .ico{ transform:scaleX(-1); }
+.gal-flecha.oculta{ opacity:0 !important; pointer-events:none; }
+.gal-contador{
+  position:absolute; top:8px; right:8px; z-index:2; padding:2px 8px; border-radius:999px;
+  background:rgba(17,17,17,.6); color:#fff; font-size:11.5px; font-weight:500; line-height:18px;
+  letter-spacing:.02em; pointer-events:none; font-variant-numeric:tabular-nums;
+}
+/* En la foto chica de la tarjeta compacta, flechas un poco más pegadas al borde */
+.gal-compacta .gal-ant{ left:4px; } .gal-compacta .gal-sig{ right:4px; }
+.gal-compacta .gal-contador{ top:5px; right:5px; }
+/* Compu (mouse): las flechas aparecen al pasar el mouse por la foto. Celular: siempre visibles. */
+@media (hover:hover) and (pointer:fine){
+  .gal-flecha{ opacity:0; }
+  .gal-marco:hover .gal-flecha, .gal-flecha:focus-visible{ opacity:1; }
+}
+.gal-detalle .gal-item{ cursor:zoom-in; }
+
+/* Visor de fotos en pantalla completa (detalle del producto) */
+.visor{ position:fixed; inset:0; z-index:90; background:#000; display:flex; flex-direction:column; }
+body.visor-abierto{ overflow:hidden; }
+.visor-gal{ flex:1; min-height:0; display:flex; flex-direction:column; padding:56px 0 calc(14px + env(safe-area-inset-bottom)); }
+.visor .gal{ flex:1; min-height:0; display:flex; flex-direction:column; }
+.visor .gal-marco{ flex:1; min-height:0; }
+.visor .gal-pista{ height:100%; gap:0; }
+.visor .gal-item{ width:100%; height:100%; aspect-ratio:auto; border-radius:0; background:#000; cursor:default; }
+.visor .gal-item img{ object-fit:contain; }
+.visor .img-ph{ background:#000; color:#444; }
+.visor .gal-contador{ top:-40px; right:auto; left:16px; font-size:13px; line-height:22px; padding:2px 10px; }
+.visor .gal-ant{ left:12px; } .visor .gal-sig{ right:12px; }
+.visor .gal-flecha{ opacity:1; }
+.visor .punto{ background:rgba(255,255,255,.35); }
+.visor .punto.activo{ background:#fff; }
+.visor-cerrar{
+  position:absolute; top:8px; right:8px; z-index:3; width:44px; height:44px; border-radius:50%;
+  display:grid; place-items:center; color:#fff; background:rgba(255,255,255,.12);
+}
+.visor-cerrar:hover{ background:rgba(255,255,255,.22); }
+
+/* Placeholder si la foto falla: diamante en gris */
+.img-ph{ width:100%; height:100%; display:grid; place-items:center; background:#f1ede7; color:#c4bdb4; }
+.img-ph svg{ width:32%; max-width:64px; height:auto; }
+
+/* ================================================================
+   11) TARJETA GRANDE (Inicio / Novedades)
+   ================================================================ */
+.grilla{ display:grid; grid-template-columns:1fr; gap:16px; }
+.tarjeta{
+  background:var(--blanco); border:1px solid var(--dorado-suave); border-radius:var(--radio);
+  box-shadow:var(--sombra); padding:16px; display:flex; flex-direction:column; gap:12px;
+}
+.t-cabeza{ display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }
+.t-nombre{
+  font-family:var(--fuente-titulos); font-weight:600; font-size:19px; line-height:1.2; margin:0;
+}
+.t-precio{ font-weight:700; font-size:19px; letter-spacing:-.01em; margin-top:-6px; }
+.tarjeta .btn-wa{ margin-top:auto; }
+
+/* Corazón de favoritos */
+.fav{
+  flex:none; width:38px; height:38px; margin:-6px -6px 0 0; border-radius:50%;
+  display:grid; place-items:center; color:var(--negro); transition:transform .15s;
+}
+.fav .ico{ width:22px; height:22px; transition:fill .2s, stroke .2s; }
+.fav:active{ transform:scale(.88); }
+.fav.activo .ico{ fill:var(--rubi); stroke:var(--rubi); }
+.fav.latido .ico{ animation:latido .35s ease; }
+@keyframes latido{ 50%{ transform:scale(1.25); } }
+
+/* ================================================================
+   12) TARJETA COMPACTA (Categoría)
+   ================================================================ */
+.compacta{
+  background:var(--blanco); border:1px solid var(--dorado-suave); border-radius:var(--radio);
+  box-shadow:var(--sombra); padding:14px; display:flex; flex-direction:column; gap:12px;
+}
+.c-cuerpo{ display:grid; grid-template-columns:1fr 132px; gap:14px; align-items:start; }
+.c-datos{ display:flex; flex-direction:column; gap:8px; min-width:0; }
+.c-datos .t-nombre{ font-size:17px; }
+.c-datos .t-precio{ font-size:17px; margin:0; }
+.c-fila{ display:flex; justify-content:space-between; gap:6px; }
+.c-fotos .puntos{ padding-top:7px; }
+.compacta .btn{ height:44px; font-size:14.5px; }
+.compacta.agotada .c-fotos, .compacta.agotada .t-precio, .compacta.agotada .t-nombre,
+.tarjeta.agotada .gal, .tarjeta.agotada .t-precio{ opacity:.45; filter:grayscale(.6); }
+
+/* ================================================================
+   13) DETALLE DEL PRODUCTO
+   ================================================================ */
+.detalle{ padding-top:16px; padding-bottom:8px; }
+.detalle .gal-detalle{ margin:0 -16px; }
+.d-info{ padding-top:18px; display:flex; flex-direction:column; gap:12px; }
+.d-nombre{
+  font-family:var(--fuente-titulos); font-weight:700; font-size:clamp(26px, 7vw, 36px);
+  line-height:1.1; letter-spacing:-.01em; margin:0;
+}
+.d-precio{ font-size:26px; font-weight:700; letter-spacing:-.01em; }
+.d-material{
+  display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+  padding:12px 14px; border-radius:var(--radio-chico); background:#fffdf8; border:1px solid var(--dorado-suave);
+}
+.d-material p{ margin:0; font-size:14px; color:#4b4440; }
+.d-caracts{ list-style:none; margin:4px 0 0; padding:0; border-top:1px solid var(--gris-linea); }
+.d-caracts li{
+  display:flex; align-items:flex-start; gap:12px; padding:12px 2px; border-bottom:1px solid var(--gris-linea);
+  font-size:15px;
+}
+.d-caracts .ico-mini{
+  flex:none; width:26px; height:26px; border-radius:50%; display:grid; place-items:center;
+  background:var(--champagne); color:var(--rubi); margin-top:-2px;
+}
+.d-caracts .ico-mini svg{ width:13px; height:11px; }
+.d-sub{ font-family:var(--fuente-titulos); font-weight:600; font-size:17px; margin:10px 0 0; }
+
+/* Barra fija abajo con el botón de WhatsApp */
+.barra-pedido{
+  position:fixed; left:0; right:0; bottom:0; z-index:35;
+  background:rgba(255,255,255,.96); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+  border-top:1px solid var(--dorado-suave);
+  padding:12px 16px calc(10px + env(safe-area-inset-bottom));
+}
+.barra-pedido .contenedor{ max-width:560px; padding:0; text-align:center; }
+.barra-pedido .btn{ height:52px; font-size:16px; }
+.barra-pedido p{ margin:7px 0 0; font-size:12.5px; color:var(--gris-texto); }
+
+/* ================================================================
+   14) ESTADOS: cargando (skeleton), error, vacío
+   ================================================================ */
+.sk{
+  background:linear-gradient(90deg, #efe7da 25%, #f8f3ea 45%, #efe7da 65%);
+  background-size:300% 100%; animation:brillo 1.3s ease-in-out infinite; border-radius:10px;
+}
+@keyframes brillo{ from{ background-position:100% 0; } to{ background-position:0 0; } }
+.sk-linea{ height:14px; margin:6px 0; }
+.estado{
+  text-align:center; padding:48px 20px; color:var(--gris-texto);
+  border:1px dashed var(--dorado-suave); border-radius:var(--radio); background:var(--blanco);
+}
+.estado svg{ width:46px; height:38px; margin:0 auto 12px; color:var(--dorado); }
+.estado h3{ font-family:var(--fuente-titulos); color:var(--negro); font-size:20px; margin:0 0 6px; }
+.estado p{ margin:0 auto 18px; max-width:36ch; }
+
+/* ================================================================
+   15) BARRA DE FILTRO (Categoría)
+   ================================================================ */
+.filtros{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin:4px 0 14px; flex-wrap:wrap; }
+.filtros h2{ font-family:var(--fuente-titulos); font-weight:700; font-size:24px; margin:0; }
+.select-caja{ position:relative; }
+.select-caja select{
+  appearance:none; -webkit-appearance:none; font:inherit; font-size:14px; font-weight:500; color:var(--negro);
+  height:38px; padding:0 36px 0 16px; border-radius:999px; border:1px solid var(--dorado); background:var(--blanco);
+  cursor:pointer; max-width:62vw; text-overflow:ellipsis;
+}
+.select-caja svg{ position:absolute; right:12px; top:50%; width:16px; height:16px; transform:translateY(-50%) rotate(-90deg); pointer-events:none; }
+
+/* ================================================================
+   16) MIS FAVORITOS (panel lateral)
+   ================================================================ */
+.velo{
+  position:fixed; inset:0; z-index:60; background:rgba(17,17,17,.42);
+  opacity:0; pointer-events:none; transition:opacity .25s;
+}
+.pfav{
+  position:fixed; top:0; right:0; bottom:0; z-index:61; width:min(92vw, 410px);
+  background:var(--blanco); display:flex; flex-direction:column;
+  transform:translateX(102%); transition:transform .3s cubic-bezier(.2,.8,.2,1);
+  border-left:1px solid var(--dorado-suave); box-shadow:-10px 0 40px rgba(0,0,0,.12);
+}
+body.favoritos-abierto .velo{ opacity:1; pointer-events:auto; }
+body.favoritos-abierto .pfav{ transform:none; }
+body.favoritos-abierto{ overflow:hidden; }
+.pfav-cab{ display:flex; align-items:center; justify-content:space-between; padding:16px 12px 14px 20px; border-bottom:1px solid var(--dorado-suave); }
+.pfav-cab h2{ font-family:var(--fuente-titulos); font-size:22px; margin:0; }
+.pfav-cab p{ margin:0; font-size:13px; color:var(--gris-texto); }
+.pfav-lista{ flex:1; overflow-y:auto; padding:6px 20px; }
+.b-item{ display:grid; grid-template-columns:62px 1fr; gap:12px; align-items:start; padding:12px 0; border-bottom:1px solid var(--gris-linea); }
+.b-acciones{ display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px; margin-top:8px; }
+.btn-chico{ height:32px; padding:0 12px; font-size:12.5px; gap:6px; }
+.btn-chico .ico{ width:15px; height:15px; }
+.b-quitar{ font-size:12.5px; color:var(--gris-texto); text-decoration:underline; text-underline-offset:2px; padding:6px 2px; }
+.b-quitar:hover{ color:var(--rubi); }
+.b-foto{ width:62px; height:62px; border-radius:10px; overflow:hidden; background:var(--champagne); }
+.b-foto img{ width:100%; height:100%; object-fit:cover; }
+.b-nombre{ font-family:var(--fuente-titulos); font-weight:600; font-size:15px; line-height:1.2; }
+.b-precio{ font-weight:700; font-size:14px; margin-top:2px; }
+.b-item.agotada .b-foto, .b-item.agotada .b-nombre, .b-item.agotada .b-precio{ opacity:.45; }
+.pfav-pie{ padding:14px 20px calc(16px + env(safe-area-inset-bottom)); border-top:1px solid var(--dorado-suave); background:var(--gris-fondo); }
+.pfav-vacia{ text-align:center; padding:50px 10px; color:var(--gris-texto); }
+.pfav-vacia .ico{ width:40px; height:40px; margin:0 auto 10px; color:var(--dorado); }
+
+/* ================================================================
+   17) FOOTER
+   ================================================================ */
+.pie{
+  background:var(--negro); color:#e9e2d6; text-align:center; padding:40px 16px 30px; margin-top:44px;
+  border-top:3px solid var(--dorado);
+}
+.pie-logo{ width:84px; height:84px; margin:0 auto; border-radius:50%; outline:1px solid var(--dorado); outline-offset:4px; overflow:hidden; }
+.pie-logo img, .pie-logo .logo-reemplazo{ width:100%; height:100%; object-fit:cover; border-radius:50%; }
+.pie-nombre{ font-family:var(--fuente-titulos); font-weight:700; font-size:22px; color:#fff; margin:18px 0 4px; }
+.pie-frase{ color:var(--dorado); font-size:13.5px; margin:0 0 20px; font-style:italic; }
+.pie-envios{ font-size:13px; color:#cfc6b8; margin:-8px auto 20px; max-width:40ch; line-height:1.5; }
+.pie-envios:empty{ display:none; }
+.pie-redes{ display:flex; justify-content:center; gap:12px; flex-wrap:wrap; }
+.pie-redes a{
+  display:inline-flex; align-items:center; gap:8px; height:42px; padding:0 18px; border-radius:999px;
+  border:1px solid rgba(201,168,106,.55); color:#f3ebdd; font-size:14px; transition:background .2s, color .2s;
+}
+.pie-redes a:hover{ background:var(--dorado); color:var(--negro); }
+.pie-redes .ico{ width:18px; height:18px; }
+.pie-copy{ margin-top:26px; padding-top:18px; border-top:1px solid rgba(201,168,106,.25); font-size:12.5px; color:#9d958a; }
+.pie-creditos{
+  max-width:420px; margin:16px auto 0; padding-top:12px; border-top:1px solid rgba(201,168,106,.45);
+  font-size:11px; line-height:1.6; letter-spacing:.02em; color:rgba(201,168,106,.75);
+  display:flex; flex-wrap:wrap; justify-content:center; column-gap:0;
+}
+.pie-creditos span{ white-space:nowrap; }
+@media (max-width:520px){
+  .pie-creditos{ flex-direction:column; align-items:center; max-width:280px; }
+  .pie-creditos-sep{ display:none; }
+  .pie-creditos span{ white-space:normal; }
+}
+body.en-detalle .pie{ margin-bottom:0; padding-bottom:150px; }
+
+/* ================================================================
+   18) PANTALLAS MÁS GRANDES (tablet / compu)
+   ================================================================ */
+@media (min-width:700px){
+  .gal-flecha{ width:44px; height:44px; margin-top:-22px; }
+  .gal-flecha .ico{ width:20px; height:20px; }
+  .gal-compacta .gal-flecha{ width:36px; height:36px; margin-top:-18px; }   /* la foto de la compacta es chica */
+  .visor-gal{ padding:64px 24px 20px; }
+  .visor .gal-ant{ left:20px; } .visor .gal-sig{ right:20px; }
+  .marca-nombre{ font-size:17px; }
+  .marca-diamante, .marca-diamante svg{ width:30px; }
+  .hdr-detalle .marca-nombre{ font-size:16px; }
+  .hero{ padding:26px 20px; }
+  .hero-fila{ gap:28px; }
+  .hero-logo{ width:110px; outline-offset:5px; box-shadow:0 14px 30px -10px rgba(110,80,30,.38), 0 3px 8px rgba(110,80,30,.12); }
+  .hero-logo .logo-reemplazo{ font-size:34px; }
+  .hero-nombre{ font-size:32px; }
+  .hero .separador{ margin:10px 0 7px; }
+  .hero .separador::after{ width:56px; }
+  .hero .separador svg{ width:13px; height:11px; }
+  .hero-frase{ font-size:17px; }
+  .grilla{ grid-template-columns:repeat(2, 1fr); gap:20px; }
+  .banner{ aspect-ratio:21/8; }
+  .banner-capa{ padding:28px; }
+  .cats{ margin:0; padding:22px 0 12px; justify-content:center; }
+  .cat{ width:88px; }
+  .cat-anillo{ width:84px; height:84px; }
+  .detalle{ display:grid; grid-template-columns:1.1fr 1fr; gap:40px; align-items:start; padding-top:28px; }
+  .detalle .gal-detalle{ margin:0; }
+  .gal-detalle .gal-pista{ padding:0; scroll-padding:0; }
+  .gal-detalle .gal-ant{ left:12px; } .gal-detalle .gal-sig{ right:12px; }
+  .gal-detalle .gal-contador{ right:12px; top:12px; }
+  .d-info{ padding-top:0; position:sticky; top:90px; }
+}
+@media (min-width:1024px){
+  .grilla{ grid-template-columns:repeat(3, 1fr); }
+}
+@media (prefers-reduced-motion:reduce){
+  *{ animation:none !important; transition:none !important; scroll-behavior:auto !important; }
+}
+</style>
+
+<!-- Funciones mínimas que se necesitan antes de que cargue todo (por si falta una imagen) -->
+<script>
+  // Diamante en SVG (se usa si falta diamante.png y como placeholder gris de las fotos rotas)
+  window.SVG_DIAMANTE =
+    '<svg viewBox="0 0 24 20" aria-hidden="true"><path d="M5.5 1h13L23 7 12 19 1 7z" fill="currentColor"/>' +
+    '<path d="M1 7h22M8.5 1 7 7l5 12 5-12-1.5-6" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1"/></svg>';
+  // Si una foto de producto falla → placeholder con diamante gris (no el ícono roto)
+  function imgFallo(img){
+    var ph = document.createElement('div');
+    ph.className = 'img-ph';
+    ph.innerHTML = window.SVG_DIAMANTE;
+    img.replaceWith(ph);
+  }
+  // Si falta diamante.png → diamante rubí dibujado en SVG
+  function diamanteFallo(img){
+    var s = document.createElement('span');
+    s.className = img.className; s.style.color = 'var(--rubi)';
+    s.innerHTML = window.SVG_DIAMANTE;
+    img.replaceWith(s);
+  }
+  // Si falla la foto de una categoría → círculo champagne con la inicial en rubí
+  function catFallo(img){
+    var s = document.createElement('span');
+    s.className = 'cat-inicial'; s.textContent = img.getAttribute('data-inicial') || '';
+    img.replaceWith(s);
+  }
+  // Si falta logo-circulo.png → círculo champagne con las iniciales
+  function logoFallo(img){
+    var s = document.createElement('div');
+    s.className = 'logo-reemplazo'; s.textContent = 'MP';
+    img.replaceWith(s);
+  }
+</script>
+</head>
+
+<body>
+
+<!-- Aviso que solo aparece mientras no hayas puesto las URLs de tu planilla -->
+<div class="aviso-demo oculto" id="aviso-demo">
+  Modo demostración: estás viendo <b>productos de ejemplo</b>. Pegá las URLs de tu planilla en <b>CONFIG</b> (index.html).
+</div>
+
+<!-- ===== PORTADA (franja con logo, nombre y frase) — solo en el inicio ===== -->
+<section class="hero" id="portada">
+  <div class="hero-fila">
+    <div class="hero-logo"><img src="logo-circulo.png" alt="Bisutería María Padilla" width="110" height="110" fetchpriority="high" onerror="logoFallo(this)"></div>
+    <div class="hero-textos">
+      <h1 class="hero-nombre">Bisutería María Padilla</h1>
+      <div class="separador" id="portada-separador"></div>
+      <p class="hero-frase" id="portada-frase"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HEADER PRINCIPAL (barra fina con lupa y favoritos; queda fija al scrollear) ===== -->
+<header class="hdr" id="hdr-principal">
+  <div class="contenedor">
+    <div class="hdr-fila">
+      <div class="hdr-izq">
+        <div class="hdr-msjs" id="hdr-msjs"></div>
+        <a class="marca" href="#inicio" aria-label="Bisutería María Padilla — inicio">
+          <img class="marca-diamante" src="diamante.png" alt="" width="40" height="32" onerror="diamanteFallo(this)">
+          <span class="marca-nombre"><span>Bisutería</span><span>María Padilla</span></span>
+        </a>
+      </div>
+      <div class="hdr-acciones">
+        <button class="btn-ico" id="btn-buscar" aria-label="Buscar" aria-expanded="false">
+          <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+        </button>
+        <button class="btn-ico" id="btn-favoritos" aria-label="Ver mis favoritos">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M12 20.3s-7.4-4.6-9.4-9.3A5.1 5.1 0 0 1 12 6.2a5.1 5.1 0 0 1 9.4 4.8c-2 4.7-9.4 9.3-9.4 9.3z"/></svg>
+          <span class="contador oculto" id="contador-favoritos">0</span>
+        </button>
+      </div>
+    </div>
+    <div class="buscador oculto" id="buscador">
+      <label class="buscador-caja">
+        <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+        <span class="sr">Buscar productos por nombre</span>
+        <input type="search" id="input-buscar" placeholder="Buscar aros, collares…" autocomplete="off" enterkeyhint="search">
+      </label>
+      <button class="link-texto" id="btn-cerrar-busqueda">Cerrar</button>
+    </div>
+  </div>
+</header>
+
+<!-- ===== HEADER DEL DETALLE (flecha · marca · corazón) ===== -->
+<header class="hdr hdr-detalle oculto" id="hdr-detalle">
+  <div class="contenedor">
+    <div class="hdr-fila">
+      <button class="btn-ico" id="btn-volver" aria-label="Volver al catálogo">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <a class="marca" href="#inicio" aria-label="Bisutería María Padilla — inicio">
+        <img class="marca-diamante" src="diamante.png" alt="" width="28" height="22" onerror="diamanteFallo(this)">
+        <span class="marca-nombre"><span>Bisutería</span><span>María Padilla</span></span>
+      </a>
+      <button class="btn-ico fav" id="fav-detalle" data-accion="fav" aria-label="Guardar en favoritos" aria-pressed="false">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M12 20.3s-7.4-4.6-9.4-9.3A5.1 5.1 0 0 1 12 6.2a5.1 5.1 0 0 1 9.4 4.8c-2 4.7-9.4 9.3-9.4 9.3z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ===== CONTENIDO (lo arma el JavaScript según la pantalla) ===== -->
+<main id="app" aria-live="polite"></main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="pie">
+  <div class="pie-logo"><img src="logo-circulo.png" alt="Logo Bisutería María Padilla" loading="lazy" onerror="logoFallo(this)"></div>
+  <div class="pie-nombre">Bisutería María Padilla</div>
+  <p class="pie-frase" id="pie-frase">Bisutería con alma y pasión</p>
+  <p class="pie-envios" id="pie-envios"></p>
+  <div class="pie-redes">
+    <a id="pie-wa" href="#" target="_blank" rel="noopener" class="oculto">
+      <svg class="ico ico-lleno" viewBox="0 0 24 24"><path id="path-wa"/></svg>WhatsApp
+    </a>
+    <a id="pie-ig" href="#" target="_blank" rel="noopener" class="oculto">
+      <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".9" fill="currentColor" stroke="none"/></svg><span id="pie-ig-txt">Instagram</span>
+    </a>
+  </div>
+  <div class="pie-copy">© <span id="anio"></span> Bisutería María Padilla</div>
+  <div class="pie-creditos">
+    <span>Creado por Mendoza Rosario</span><span class="pie-creditos-sep" aria-hidden="true"> · </span><span>Analista Desarrolladora en Sistemas de Información</span>
+  </div>
+</footer>
+
+<!-- ===== VISOR DE FOTOS EN PANTALLA COMPLETA (detalle del producto) ===== -->
+<div class="visor oculto" id="visor" role="dialog" aria-modal="true" aria-label="Fotos del producto">
+  <button class="visor-cerrar" id="visor-cerrar" aria-label="Cerrar fotos">
+    <svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+  </button>
+  <div class="visor-gal" id="visor-gal"></div>
+</div>
+
+<!-- ===== MIS FAVORITOS (panel lateral) ===== -->
+<div class="velo" id="velo"></div>
+<aside class="pfav" id="pfav" aria-label="Mis favoritos" aria-hidden="true">
+  <div class="pfav-cab">
+    <div><h2>Mis favoritos</h2><p>Consultá por WhatsApp los que te gusten</p></div>
+    <button class="btn-ico" id="btn-cerrar-favoritos" aria-label="Cerrar favoritos">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <div class="pfav-lista" id="pfav-lista"></div>
+  <div class="pfav-pie" id="pfav-pie"></div>
+</aside>
+
+<!-- Datos de ejemplo: se usan SOLO si todavía no pusiste las URLs de tu planilla.
+     Son iguales a la planilla de ejemplo (carpeta "planilla-ejemplo"). -->
+<script type="text/plain" id="demo-productos">id,nombre,precio,categoria,material,material_detalle,caracteristicas,imagen1,imagen2,imagen3,imagen4,nuevo,disponible,orden
+1,Aros Argolla Dorada,12500,Aros,Baño de oro,Baño de oro 18k sobre bronce,"Diámetro: 2 cm | Cierre a presión | Hipoalergénicos",https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=800&h=800&fit=crop&q=80,https://images.unsplash.com/photo-1584302179602-e4c3d3fd629d?w=800&h=800&fit=crop&q=80,,,si,si,1
+2,Collar Corazón de Plata,18900,Collares,Plata 925,Plata 925 con circonias,"Largo: 45 cm | Dije de corazón con circonias | No se oscurece | Incluye estuche",https://images.unsplash.com/photo-1588444837495-c6cfeb53f32d?w=800&h=800&fit=crop&q=80,https://images.unsplash.com/photo-1611085583191-a3b181a88401?w=800&h=800&fit=crop&q=80,https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=800&h=800&fit=crop&q=80,https://images.unsplash.com/photo-1506630448388-4e683c67ddb0?w=800&h=800&fit=crop&q=80,si,si,2
+3,Pulsera Esclava Rosé,9800,Pulseras,Acero quirúrgico,Acero quirúrgico 316L color rosé,"Ajustable | No se oxida | Apta para el agua",https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=800&h=800&fit=crop&q=80,,,,no,si,3
+4,Anillo Solitario Brillante,15200,Anillos,Plata 925,Plata 925 con piedra central,"Talles del 14 al 20 | Piedra de 6 mm | Garantía de 6 meses",https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=800&h=800&fit=crop&q=80,https://images.unsplash.com/photo-1543294001-f7cd5d7fb516?w=800&h=800&fit=crop&q=80,https://images.unsplash.com/photo-1608042314453-ae338d80c427?w=800&h=800&fit=crop&q=80,,si,si,4
+5,Aros Corazón Azul,8900,Aros,Alpaca,Alpaca con cristal azul,"Largo: 3 cm | Gancho de alpaca | Cristal facetado",https://images.unsplash.com/photo-1630019852942-f89202989a59?w=800&h=800&fit=crop&q=80,https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=800&h=800&fit=crop&q=80,,,no,no,5
+6,Collar Perlas Clásico,21500,Collares,Perlas,Perlas cultivadas con cierre de plata,"Largo: 42 cm | Perlas de 7 mm | Cierre de plata 925",https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=800&h=800&fit=crop&q=80,https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=800&h=800&fit=crop&q=80,https://images.unsplash.com/photo-1599643477877-530eb83abc8e?w=800&h=800&fit=crop&q=80,,no,si,
+7,Pulsera Cadena Gruesa,13400,Pulseras,Baño de oro,Baño de oro 18k de 3 micrones,"Largo: 19 cm | Eslabón grueso | Cierre mosquetón | No se oscurece",https://images.unsplash.com/photo-1602173574767-37ac01994b2a?w=800&h=800&fit=crop&q=80,https://images.unsplash.com/photo-1596944924616-7b38e7cfac36?w=800&h=800&fit=crop&q=80,https://images.unsplash.com/photo-1573408301185-9146fe634ad0?w=800&h=800&fit=crop&q=80,https://images.unsplash.com/photo-1620656798579-1984d9e87df7?w=800&h=800&fit=crop&q=80,si,si,
+8,Anillo Rosa Pasión,12.500,Anillos,Acero dorado,Acero quirúrgico dorado con piedra rosa,"Talle ajustable | Piedra rectangular | Hipoalergénico",https://images.unsplash.com/photo-1603561591411-07134e71a2a9?w=800&h=800&fit=crop&q=80,,,,SI ,Si,</script>
+<script type="text/plain" id="demo-categorias">nombre,imagen,orden
+Novedades,https://images.unsplash.com/photo-1620656798579-1984d9e87df7?w=300&h=300&fit=crop&q=80,1
+Aros,https://images.unsplash.com/photo-1600721391776-b5cd0e0048f9?w=300&h=300&fit=crop&q=80,2
+Collares,https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=300&h=300&fit=crop&q=80,3
+Pulseras,https://images.unsplash.com/photo-1596944924616-7b38e7cfac36?w=300&h=300&fit=crop&q=80,4
+Anillos,https://images.unsplash.com/photo-1608042314453-ae338d80c427?w=300&h=300&fit=crop&q=80,5
+Todo,,6</script>
+<script type="text/plain" id="demo-config">banner_imagen,banner_texto,frase_portada,whatsapp,instagram,texto_envios,mensajes_barra
+https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?w=1200&h=700&fit=crop&q=80,Rojo pasión: piezas que se llevan con el corazón,Bisutería con alma y pasión,,,Consultas y envíos a todo el país,"📍 Somos de Colonia Caroya | 🚚 Envíos a Jesús María y alrededores | 💬 Consultas por WhatsApp"</script>
+
+<script>
+/* ======================================================================
+   ★ CONFIGURACIÓN — TODO LO EDITABLE ESTÁ ACÁ ★
+   Lo que pongas en la pestaña "config" de la planilla tiene prioridad
+   sobre estos valores (así lo cambiás sin tocar el código).
+   ====================================================================== */
+const CONFIG = {
+  // URLs de las pestañas publicadas como CSV (Archivo > Compartir > Publicar en la web > CSV).
+  // Mientras estén vacías, la página muestra los productos de ejemplo.
+  URL_PRODUCTOS:  'https://docs.google.com/spreadsheets/d/1IPdW7Lyx9Mpi5c_fIzYOTSbuWqV9tLz7ieDIPDde-mQ/gviz/tq?tqx=out:csv&sheet=productos',
+  URL_CATEGORIAS: 'https://docs.google.com/spreadsheets/d/1IPdW7Lyx9Mpi5c_fIzYOTSbuWqV9tLz7ieDIPDde-mQ/gviz/tq?tqx=out:csv&sheet=categorias',
+  URL_CONFIG:     'https://docs.google.com/spreadsheets/d/1IPdW7Lyx9Mpi5c_fIzYOTSbuWqV9tLz7ieDIPDde-mQ/gviz/tq?tqx=out:csv&sheet=config',
+
+  // Tu WhatsApp con código de país, sin +, espacios ni guiones. Ej: '5491112345678'
+  WHATSAPP: '',
+  // Tu Instagram. Ej: '@bisuteriamariapadilla'
+  INSTAGRAM: '',
+
+  FRASE_PORTADA: 'Bisutería con alma y pasión',
+  BANNER_IMAGEN: '',
+  BANNER_TEXTO:  'Piezas que se llevan con el corazón',
+  TEXTO_ENVIOS:  'Consultas y envíos a todo el país',
+  // Mensajes que rotan en la barra (separados por |). Se usan si la columna "mensajes_barra" de config está vacía.
+  MENSAJES_BARRA: '📍 Somos de Colonia Caroya | 🚚 Envíos a Jesús María y alrededores | 💬 Consultas por WhatsApp',
+
+  // Cuántos productos muestra "Novedades": los últimos cargados en la planilla (las filas de más abajo)
+  CANTIDAD_NOVEDADES: 8,
+
+  // Cómo empieza el mensaje de WhatsApp: "¡Hola María Padilla! Me interesa: …"
+  SALUDO: '¡Hola María Padilla!',
+};
+
+/* ======================================================================
+   ÍCONOS SVG
+   ====================================================================== */
+const PATH_WA = 'M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.28-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.41z';
+const ICONO = {
+  wa:       `<svg class="ico ico-lleno" viewBox="0 0 24 24" aria-hidden="true"><path d="${PATH_WA}"/></svg>`,
+  corazon:  '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3s-7.4-4.6-9.4-9.3A5.1 5.1 0 0 1 12 6.2a5.1 5.1 0 0 1 9.4 4.8c-2 4.7-9.4 9.3-9.4 9.3z"/></svg>',
+  chevron:  '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
+  diamante: window.SVG_DIAMANTE,
+};
+
+/* ======================================================================
+   ESTADO DE LA PÁGINA
+   ====================================================================== */
+// Datos guardados de cada favorito (id → { nombre, precio, imagen }), para poder mostrarlo
+// aunque el producto se borre de la planilla. Se llena en leerFavoritos().
+const favDatos = {};
+const estado = {
+  productos: [],
+  categorias: [],
+  config: {},          // valores finales (planilla + CONFIG)
+  cargando: true,
+  error: false,
+  demo: false,
+  busqueda: '',
+  material: '',        // filtro de material en la pantalla de categoría
+  favoritos: leerFavoritos(),
+  rutaAnterior: null,
+  scrolls: {},         // posición de scroll de cada pantalla (para volver al mismo lugar)
+};
+const $ = (sel, raiz = document) => raiz.querySelector(sel);
+const app = $('#app');
+
+/* ======================================================================
+   UTILIDADES DE TEXTO Y NÚMEROS
+   ====================================================================== */
+// Escapa texto para meterlo en HTML sin riesgos
+function esc(s){
+  return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+// Minúsculas, sin tildes y sin espacios de más (para comparar "Sí", "SI ", "si"…)
+function normalizar(s){
+  return String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+}
+// "si" / "Sí" / "SI" / "x" / "1" → true
+function esSi(v){ return ['si','s','yes','y','true','verdadero','1','x'].includes(normalizar(v)); }
+// "no" / "agotado" / "0" → true (si la celda de "disponible" está vacía, se toma como disponible)
+function esNo(v){ return ['no','n','false','falso','0','agotado','sin stock'].includes(normalizar(v)); }
+
+// Precio: acepta "12500", "12.500", "$ 12.500", "12500,50"
+function leerPrecio(v){
+  let s = String(v ?? '').replace(/[^\d.,]/g, '');
+  if (!s) return null;
+  if (/,\d{1,2}$/.test(s))                         s = s.replace(/\./g, '').replace(',', '.'); // 12.500,50
+  else if (/\.\d{1,2}$/.test(s) && !/\.\d{3}/.test(s)) s = s.replace(/,/g, '');            // 12500.50
+  else                                              s = s.replace(/[.,]/g, '');            // 12.500 / 12,500
+  const n = parseFloat(s);
+  return isFinite(n) ? n : null;
+}
+const formatoAR = new Intl.NumberFormat('es-AR', { minimumFractionDigits:0, maximumFractionDigits:2 });
+function precioTexto(p){ return p.precio == null ? 'Consultar precio' : '$' + formatoAR.format(p.precio); }
+
+// Links de Google Drive → link directo de imagen. Los links .jpg/.png/.webp quedan igual.
+function convertirImagen(url){
+  const u = String(url ?? '').trim();
+  if (!u) return '';
+  const m = u.match(/drive\.google\.com\/file\/d\/([\w-]{10,})/) ||
+            u.match(/(?:drive|docs)\.google\.com\/.*[?&]id=([\w-]{10,})/) ||
+            u.match(/drive\.google\.com\/thumbnail\?.*id=([\w-]{10,})/);
+  if (m) return 'https://lh3.googleusercontent.com/d/' + m[1];
+  if (u.startsWith('//')) return 'https:' + u;
+  return u;
+}
+
+// Acepta la URL de "Publicar en la web" en cualquiera de sus formas y la deja en CSV
+function urlCSV(url){
+  let u = String(url || '').trim();
+  if (!u) return '';
+  // Ya es un link de exportación CSV (gviz ...tqx=out:csv&sheet=… o /export?format=csv) → se usa tal cual
+  if (/\/gviz\/tq\?/.test(u) || /\/export\?.*format=csv/.test(u)) return u;
+  // Link de edición normal (/spreadsheets/d/ID/edit#gid=N) → export CSV (la planilla debe estar compartida)
+  const ed = u.match(/docs\.google\.com\/spreadsheets\/d\/(?!e\/)([\w-]+)/);
+  if (ed){
+    const gid = (u.match(/[#&?]gid=(\d+)/) || [])[1] || '0';
+    return `https://docs.google.com/spreadsheets/d/${ed[1]}/gviz/tq?tqx=out:csv&gid=${gid}`;
+  }
+  // Link publicado (/d/e/2PACX…/pubhtml) → output=csv
+  if (/\/spreadsheets\/d\/e\//.test(u)){
+    u = u.replace('/pubhtml', '/pub');
+    if (!/output=csv/.test(u)) u += (u.includes('?') ? '&' : '?') + 'output=csv';
+  }
+  return u;
+}
+
+/* ======================================================================
+   PARSER DE CSV (respeta comillas, comas y saltos de línea dentro de celdas)
+   ====================================================================== */
+function parsearCSV(texto){
+  texto = String(texto || '').replace(/^﻿/, '');
+  const filas = []; let fila = [], campo = '', entreComillas = false;
+  for (let i = 0; i < texto.length; i++){
+    const c = texto[i];
+    if (entreComillas){
+      if (c === '"'){
+        if (texto[i+1] === '"'){ campo += '"'; i++; }   // comilla doble escapada ""
+        else entreComillas = false;
+      } else campo += c;
+    }
+    else if (c === '"') entreComillas = true;
+    else if (c === ',') { fila.push(campo); campo = ''; }
+    else if (c === '\n' || c === '\r'){
+      if (c === '\r' && texto[i+1] === '\n') i++;
+      fila.push(campo); filas.push(fila); fila = []; campo = '';
+    }
+    else campo += c;
+  }
+  if (campo !== '' || fila.length){ fila.push(campo); filas.push(fila); }
+  return filas.filter(f => f.some(x => String(x).trim() !== ''));   // saca filas vacías
+}
+// Convierte las filas en objetos usando la primera fila como encabezado.
+// Los encabezados se normalizan: "Categoría" → "categoria", "Material detalle" → "material_detalle"
+function normalizarClave(s){ return normalizar(s).replace(/[\s\-]+/g, '_').replace(/[^\w]/g, ''); }
+function aObjetos(filas){
+  if (!filas.length) return [];
+  const claves = filas[0].map(normalizarClave);
+  return filas.slice(1).map(f => {
+    const o = {};
+    claves.forEach((k, i) => { if (k) o[k] = String(f[i] ?? '').trim(); });
+    return o;
+  });
+}
+// Ordena por la columna "orden" (vacíos al final, y entre ellos se respeta el orden de la planilla)
+function porOrden(a, b){
+  const x = a.orden ?? Infinity, y = b.orden ?? Infinity;
+  return x - y || a._fila - b._fila;
+}
+function leerOrden(v){ const n = parseFloat(String(v ?? '').replace(',', '.')); return isFinite(n) ? n : null; }
+
+/* ======================================================================
+   CARGA DE DATOS DESDE GOOGLE SHEETS
+   ====================================================================== */
+async function traerCSV(url){
+  const r = await fetch(url, { cache:'no-store' });
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  const t = await r.text();
+  if (/^\s*<(!doctype|html)/i.test(t)) throw new Error('La URL no devuelve un CSV');
+  return t;
+}
+
+async function cargarDatos(){
+  estado.cargando = true; estado.error = false; render();
+  const uP = urlCSV(CONFIG.URL_PRODUCTOS), uC = urlCSV(CONFIG.URL_CATEGORIAS), uK = urlCSV(CONFIG.URL_CONFIG);
+  estado.demo = !uP;
+  $('#aviso-demo').classList.toggle('oculto', !estado.demo);
+  try{
+    let tP, tC = '', tK = '';
+    if (estado.demo){
+      tP = $('#demo-productos').textContent;
+      tC = $('#demo-categorias').textContent;
+      tK = $('#demo-config').textContent;
+    } else {
+      // Productos es obligatorio; categorías y config, si fallan, se ignoran.
+      [tP, tC, tK] = await Promise.all([
+        traerCSV(uP),
+        uC ? traerCSV(uC).catch(e => (console.warn('Categorías:', e), '')) : '',
+        uK ? traerCSV(uK).catch(e => (console.warn('Config:', e), '')) : '',
+      ]);
+    }
+    armarConfig(tK);
+    armarProductos(tP);
+    armarCategorias(tC);
+    refrescarDatosFavoritos();
+    estado.cargando = false;
+  } catch (e){
+    console.error('No se pudo cargar la planilla:', e);
+    estado.cargando = false; estado.error = true;
+  }
+  aplicarConfigGlobal();
+  render();
+}
+
+function armarConfig(texto){
+  const filas = parsearCSV(texto);
+  const c = {};
+  if (filas.length){
+    const claves = filas[0].map(normalizarClave);
+    const conocidas = ['banner_imagen','banner_texto','frase_portada','whatsapp','instagram','texto_envios','mensajes_barra'];
+    if (claves.some(k => conocidas.includes(k))){
+      // Formato en columnas: encabezados en la fila 1, valores en la fila 2
+      claves.forEach((k, i) => { c[k] = String((filas[1] || [])[i] ?? '').trim(); });
+    } else {
+      // Formato en filas: columna A = clave, columna B = valor
+      filas.forEach(f => { c[normalizarClave(f[0])] = String(f[1] ?? '').trim(); });
+    }
+  }
+  const v = (clave, defecto) => c[clave] || defecto;
+  estado.config = {
+    bannerImagen: convertirImagen(v('banner_imagen', CONFIG.BANNER_IMAGEN)),
+    bannerTexto:  v('banner_texto',  CONFIG.BANNER_TEXTO),
+    frase:        v('frase_portada', CONFIG.FRASE_PORTADA),
+    whatsapp:     String(v('whatsapp', CONFIG.WHATSAPP)).replace(/\D/g, ''),
+    instagram:    v('instagram',     CONFIG.INSTAGRAM),
+    envios:       v('texto_envios',  CONFIG.TEXTO_ENVIOS),
+    mensajes:     String(v('mensajes_barra', CONFIG.MENSAJES_BARRA)).split('|').map(s => s.trim()).filter(Boolean),
+  };
+}
+
+function armarProductos(texto){
+  const filas = aObjetos(parsearCSV(texto));
+  estado.productos = filas
+    .filter(f => f.nombre)                                    // sin nombre = fila ignorada
+    .map((f, i) => ({
+      _fila: i,
+      id: f.id || String(i + 1),
+      nombre: f.nombre,
+      precio: leerPrecio(f.precio),
+      categoria: f.categoria || '',
+      material: f.material || '',
+      materialDetalle: f.material_detalle || '',
+      caracteristicas: (f.caracteristicas || '').split('|').map(s => s.trim()).filter(Boolean),
+      imagenes: ['imagen1','imagen2','imagen3','imagen4']
+        .map(k => convertirImagen(f[k])).filter(Boolean),   // solo las celdas completas
+      disponible: !esNo(f.disponible),
+      orden: leerOrden(f.orden),
+    }))
+    .sort(porOrden);
+}
+
+function armarCategorias(texto){
+  const filas = aObjetos(parsearCSV(texto));
+  let cats = filas.filter(f => f.nombre).map((f, i) => ({
+    _fila: i, nombre: f.nombre, imagen: convertirImagen(f.imagen), orden: leerOrden(f.orden),
+  })).sort(porOrden);
+  const existe = n => cats.some(c => normalizar(c.nombre) === normalizar(n));
+  // Se agregan las categorías que estén en productos pero no en la pestaña "categorias"
+  const deProductos = [...new Set(estado.productos.map(p => p.categoria).filter(Boolean))];
+  deProductos.forEach(n => { if (!existe(n)) cats.push({ nombre:n, imagen:'' }); });
+  // "Novedades" siempre primero y "Todo" siempre al final (si no están en la planilla)
+  if (!existe('Novedades')) cats.unshift({ nombre:'Novedades', imagen:'' });
+  if (!existe('Todo'))      cats.push({ nombre:'Todo', imagen:'' });
+  estado.categorias = cats;
+}
+
+// Productos de una categoría ("Novedades" = las últimas filas cargadas, "Todo" = todos)
+function productosDe(nombreCat){
+  const n = normalizar(nombreCat);
+  // Novedades: los últimos CONFIG.CANTIDAD_NOVEDADES productos de la planilla (las filas de más abajo),
+  // el más reciente primero. La columna "nuevo" ya no se usa (si está en la planilla, se ignora).
+  if (n === 'novedades') return [...estado.productos].sort((a, b) => b._fila - a._fila).slice(0, CONFIG.CANTIDAD_NOVEDADES);
+  if (n === 'todo' || !n) return estado.productos;
+  return estado.productos.filter(p => normalizar(p.categoria) === n);
+}
+
+/* ======================================================================
+   WHATSAPP, LINKS Y FAVORITOS
+   ====================================================================== */
+function linkProducto(p){ return location.href.split('#')[0] + '#producto/' + encodeURIComponent(p.id); }
+function linkWA(texto){
+  const num = estado.config.whatsapp || String(CONFIG.WHATSAPP).replace(/\D/g, '');
+  return `https://wa.me/${num}?text=${encodeURIComponent(texto)}`;
+}
+function mensajeProducto(p){
+  return `${CONFIG.SALUDO} Me interesa: ${p.nombre} – ${precioTexto(p)} – ${linkProducto(p)}`;
+}
+function instagramURL(ig){
+  ig = String(ig || '').trim();
+  if (!ig) return '';
+  if (/^https?:\/\//.test(ig)) return ig;
+  return 'https://instagram.com/' + ig.replace(/^@/, '').replace(/^instagram\.com\//, '');
+}
+
+// En localStorage se guarda [{ id, nombre, precio, imagen }, …].
+// (Las versiones anteriores guardaban solo los ids: ["1","4"]; también se leen.)
+// Los favoritos nunca se borran solos: solo con "Quitar" o tocando el corazón.
+function leerFavoritos(){
+  try {
+    const ids = [];
+    for (const x of JSON.parse(localStorage.getItem('mp_favoritos') || '[]')){
+      const id = String(x && typeof x === 'object' ? x.id : x);
+      if (!id || ids.includes(id)) continue;
+      ids.push(id);
+      if (x && typeof x === 'object') favDatos[id] = { nombre: x.nombre || '', precio: x.precio ?? null, imagen: x.imagen || '' };
+    }
+    return ids;
+  } catch { return []; }
+}
+function guardarFavoritos(){
+  const datos = estado.favoritos.map(id => ({ id, ...(favDatos[id] || {}) }));
+  try { localStorage.setItem('mp_favoritos', JSON.stringify(datos)); } catch {}
+}
+const datosDeProducto = p => ({ nombre: p.nombre, precio: p.precio, imagen: p.imagenes[0] || '' });
+// Al cargar la planilla, actualiza nombre/precio/foto guardados de los favoritos que siguen existiendo
+function refrescarDatosFavoritos(){
+  estado.favoritos.forEach(id => {
+    const p = estado.productos.find(x => String(x.id) === id);
+    if (p) favDatos[id] = datosDeProducto(p);
+  });
+  guardarFavoritos();
+}
+const esFavorito = id => estado.favoritos.includes(String(id));
+function alternarFavorito(id){
+  id = String(id);
+  if (esFavorito(id)){
+    estado.favoritos = estado.favoritos.filter(x => x !== id);
+    delete favDatos[id];
+  } else {
+    estado.favoritos = [...estado.favoritos, id];
+    const p = estado.productos.find(x => String(x.id) === id);
+    if (p) favDatos[id] = datosDeProducto(p);
+  }
+  guardarFavoritos();
+  // Actualiza todos los corazones de ese producto sin redibujar la página
+  document.querySelectorAll(`.fav[data-id="${CSS.escape(id)}"]`).forEach(b => {
+    const on = esFavorito(id);
+    b.classList.toggle('activo', on);
+    b.setAttribute('aria-pressed', on);
+    b.setAttribute('aria-label', on ? 'Quitar de favoritos' : 'Guardar en favoritos');
+    if (on){ b.classList.remove('latido'); void b.offsetWidth; b.classList.add('latido'); }
+  });
+  actualizarFavoritos();
+}
+
+/* ======================================================================
+   PIEZAS DE HTML (componentes)
+   ====================================================================== */
+function imgHTML(url, alt, extra = ''){
+  if (!url) return `<div class="img-ph">${ICONO.diamante}</div>`;
+  return `<img src="${esc(url)}" alt="${esc(alt)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="imgFallo(this)" ${extra}>`;
+}
+
+function botonFav(p){
+  const on = esFavorito(p.id);
+  return `<button class="fav ${on ? 'activo' : ''}" data-accion="fav" data-id="${esc(p.id)}"
+            aria-pressed="${on}" aria-label="${on ? 'Quitar de favoritos' : 'Guardar en favoritos'}">${ICONO.corazon}</button>`;
+}
+
+function etiquetasHTML(p, conAgotado = true){
+  return `<div class="etiquetas">
+    ${p.material ? `<span class="et et-material">${esc(p.material)}</span>` : ''}
+    ${conAgotado && !p.disponible ? '<span class="et et-agotado">Sin stock</span>' : ''}
+  </div>`;
+}
+
+function botonWA(p, clase = ''){
+  if (!p.disponible) return '';
+  return `<a class="btn btn-ancho btn-wa ${clase}" href="${esc(linkWA(mensajeProducto(p)))}" target="_blank" rel="noopener">
+    ${ICONO.wa}<span>Pedir por WhatsApp</span></a>`;
+}
+
+/* Galería:
+   - 1 imagen  → sola, sin puntitos.
+   - 2 a 4     → deslizable con scroll-snap + puntitos.
+   tipo: 'tarjeta' (2 fotos lado a lado), 'compacta' (1 por vista), 'detalle' (grande, se ve un pedacito de la siguiente) */
+function galeriaHTML(p, tipo){
+  const imgs = p.imagenes.length ? p.imagenes : [''];
+  const n = imgs.length;
+  const enlace = tipo !== 'detalle' && tipo !== 'visor';
+  const item = (url, i) => {
+    const im = imgHTML(url, `${p.nombre} — foto ${i + 1}`, i === 0 && tipo === 'detalle' ? 'fetchpriority="high"' : '');
+    return `<div class="gal-item">${enlace ? `<a href="#producto/${encodeURIComponent(p.id)}" aria-label="Ver ${esc(p.nombre)}">${im}</a>` : im}</div>`;
+  };
+  // En la tarjeta grande con 2 fotos, se ven las dos juntas: no hace falta deslizar.
+  const posiciones = tipo === 'tarjeta' ? n - 1 : n;
+  const mover = n > 1 && posiciones > 1;          // 1 sola foto (o 2 en la tarjeta grande): sin flechas ni puntitos
+  const puntos = mover
+    ? `<div class="puntos" role="tablist">${Array.from({length:posiciones}, (_, i) =>
+        `<button type="button" class="punto-btn" data-ir="${i}" aria-label="Foto ${i + 1}"><span class="punto ${i === 0 ? 'activo' : ''}"></span></button>`).join('')}</div>`
+    : '';
+  // Las flechas van fuera de los links de las fotos: tocarlas no abre el detalle
+  const flechas = mover
+    ? `<button type="button" class="gal-flecha gal-ant oculta" aria-label="Foto anterior">${ICONO.chevron}</button>
+       <button type="button" class="gal-flecha gal-sig" aria-label="Foto siguiente">${ICONO.chevron}</button>
+       <span class="gal-contador" aria-hidden="true">1/${n}</span>`
+    : '';
+  return `<div class="gal gal-${tipo} ${n === 1 ? 'gal-1' : ''}" data-posiciones="${posiciones}" data-total="${n}" data-id="${esc(p.id)}">
+    <div class="gal-marco"><div class="gal-pista">${imgs.map(item).join('')}</div>${flechas}</div>${puntos}
+  </div>`;
+}
+
+// Activa flechas, puntitos, contador y deslizamiento de una galería
+function activarGaleria(gal){
+  if (gal.dataset.activa) return;
+  gal.dataset.activa = '1';
+  const pista = $('.gal-pista', gal), items = pista.children;
+  // Detalle: tocar una foto la abre en pantalla completa
+  if (gal.classList.contains('gal-detalle') && estado.productos.length){
+    [...items].forEach((it, k) => it.addEventListener('click', () => abrirVisor(gal.dataset.id, k)));
+  }
+  const total = Number(gal.dataset.posiciones), n = Number(gal.dataset.total);
+  if (!(total > 1)) return;
+  const puntos = gal.querySelectorAll('.punto'), ant = $('.gal-ant', gal), sig = $('.gal-sig', gal), cont = $('.gal-contador', gal);
+  const paso = () => (items[1] ? items[1].offsetLeft - items[0].offsetLeft : pista.clientWidth) || 1;
+  let actual = 0;
+  const marcar = i => {
+    actual = i;
+    puntos.forEach((p, k) => p.classList.toggle('activo', k === i));
+    ant.classList.toggle('oculta', i === 0);           // primera foto: sin flecha izquierda
+    sig.classList.toggle('oculta', i === total - 1);   // última: sin flecha derecha
+    cont.textContent = `${i + 1}/${n}`;
+  };
+  const leer = () => {
+    const max = pista.scrollWidth - pista.clientWidth;
+    const i = pista.scrollLeft >= max - 4 ? total - 1 : Math.round(pista.scrollLeft / paso());
+    marcar(Math.max(0, Math.min(total - 1, i)));
+  };
+  const ir = (i, suave = true) => {
+    i = Math.max(0, Math.min(total - 1, i));
+    pista.scrollTo({ left: i * paso(), behavior: suave ? 'smooth' : 'auto' });
+    marcar(i);
+  };
+  gal.ir = ir;
+  gal.mover = d => ir(actual + d);
+  pista.addEventListener('scroll', leer, { passive:true });   // deslizar con el dedo actualiza contador, puntitos y flechas
+  const tocar = (el, fn) => el.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); fn(); });
+  gal.querySelectorAll('[data-ir]').forEach(b => tocar(b, () => ir(Number(b.dataset.ir))));
+  tocar(ant, () => ir(actual - 1));
+  tocar(sig, () => ir(actual + 1));
+}
+function activarGalerias(){ document.querySelectorAll('.gal').forEach(activarGaleria); }
+
+// Visor en pantalla completa: fondo negro, mismas flechas, X para cerrar y deslizamiento
+function abrirVisor(id, desde = 0){
+  const p = estado.productos.find(x => String(x.id) === String(id));
+  if (!p || !p.imagenes.length) return;
+  const caja = $('#visor-gal');
+  caja.innerHTML = galeriaHTML(p, 'visor');
+  $('#visor').classList.remove('oculto');
+  document.body.classList.add('visor-abierto');
+  const gal = $('.gal', caja);
+  activarGaleria(gal);
+  if (gal.ir) gal.ir(desde, false);
+  $('#visor-cerrar').focus({ preventScroll:true });
+  // Un paso en el historial: el botón "atrás" del celular cierra el visor en vez de salir del producto
+  history.pushState({ visor:true }, '');
+}
+function cerrarVisor(desdeHistorial){
+  if ($('#visor').classList.contains('oculto')) return;
+  $('#visor').classList.add('oculto');
+  document.body.classList.remove('visor-abierto');
+  $('#visor-gal').innerHTML = '';
+  if (desdeHistorial !== true && history.state && history.state.visor) history.back();   // saca el paso que agregó
+}
+window.addEventListener('popstate', () => cerrarVisor(true));
+const visorAbierto = () => !$('#visor').classList.contains('oculto');
+
+// Tarjeta grande (pantalla de inicio)
+function tarjetaHTML(p){
+  return `<article class="tarjeta ${p.disponible ? '' : 'agotada'}">
+    <div class="t-cabeza">
+      <h3 class="t-nombre"><a href="#producto/${encodeURIComponent(p.id)}">${esc(p.nombre)}</a></h3>
+      ${botonFav(p)}
+    </div>
+    <div class="t-precio">${precioTexto(p)}</div>
+    ${etiquetasHTML(p)}
+    ${galeriaHTML(p, 'tarjeta')}
+    ${botonWA(p)}
+  </article>`;
+}
+
+// Tarjeta compacta (pantalla de categoría y búsqueda)
+function compactaHTML(p){
+  return `<article class="compacta ${p.disponible ? '' : 'agotada'}">
+    <div class="c-cuerpo">
+      <div class="c-datos">
+        <div class="c-fila">
+          <h3 class="t-nombre"><a href="#producto/${encodeURIComponent(p.id)}">${esc(p.nombre)}</a></h3>
+          ${botonFav(p)}
+        </div>
+        <div class="t-precio">${precioTexto(p)}</div>
+        ${etiquetasHTML(p)}
+      </div>
+      <div class="c-fotos">${galeriaHTML(p, 'compacta')}</div>
+    </div>
+    ${botonWA(p)}
+  </article>`;
+}
+
+function categoriasHTML(activa){
+  if (estado.cargando){
+    return `<nav class="cats" aria-label="Categorías">${Array.from({length:6}, () =>
+      `<div class="cat"><div class="cat-anillo"><div class="cat-foto sk"></div></div><div class="sk sk-linea" style="width:70%;margin:8px auto 0"></div></div>`).join('')}</nav>`;
+  }
+  return `<nav class="cats" aria-label="Categorías">${estado.categorias.map(c => {
+    const on = normalizar(c.nombre) === normalizar(activa);
+    const foto = c.imagen
+      ? `<img src="${esc(c.imagen)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-inicial="${esc(c.nombre.charAt(0).toUpperCase())}" onerror="catFallo(this)">`
+      : `<span class="cat-inicial">${esc(c.nombre.charAt(0).toUpperCase())}</span>`;
+    return `<a class="cat ${on ? 'activa' : ''}" href="#categoria/${encodeURIComponent(c.nombre)}" ${on ? 'aria-current="page"' : ''}>
+      <div class="cat-anillo"><div class="cat-foto">${foto}</div></div>
+      <span class="cat-nombre">${esc(c.nombre)}</span></a>`;
+  }).join('')}</nav>`;
+}
+
+function skeletonTarjetas(cant, compacta){
+  return `<div class="grilla">${Array.from({length:cant}, () => compacta
+    ? `<div class="compacta"><div class="c-cuerpo"><div><div class="sk sk-linea" style="width:80%"></div><div class="sk sk-linea" style="width:40%"></div><div class="sk sk-linea" style="width:55%;height:22px;border-radius:99px"></div></div><div class="sk" style="aspect-ratio:1"></div></div><div class="sk" style="height:44px;border-radius:99px"></div></div>`
+    : `<div class="tarjeta"><div class="sk sk-linea" style="width:65%;height:18px"></div><div class="sk sk-linea" style="width:30%"></div><div style="display:flex;gap:8px"><div class="sk" style="flex:1;aspect-ratio:1"></div><div class="sk" style="flex:1;aspect-ratio:1"></div></div><div class="sk" style="height:48px;border-radius:99px"></div></div>`
+  ).join('')}</div>`;
+}
+
+function estadoHTML(titulo, texto, botones = ''){
+  return `<div class="estado">${ICONO.diamante}<h3>${titulo}</h3><p>${texto}</p>${botones}</div>`;
+}
+function errorHTML(){
+  const wa = estado.config.whatsapp || CONFIG.WHATSAPP;
+  return estadoHTML('Uy, no pudimos cargar el catálogo',
+    'Puede ser la conexión o un problema momentáneo. Probá de nuevo en un ratito.',
+    `<button class="btn" data-accion="reintentar">Reintentar</button>
+     ${wa ? `<p style="margin:14px 0 0"><a href="${esc(linkWA(CONFIG.SALUDO + ' Quería consultar por el catálogo.'))}" target="_blank" rel="noopener" style="text-decoration:underline">o escribinos por WhatsApp</a></p>` : ''}`);
+}
+const vacioHTML = (txt = 'Probá con otra categoría o con otra palabra.') =>
+  estadoHTML('No encontramos productos', txt);
+
+/* ======================================================================
+   PANTALLAS
+   ====================================================================== */
+// Pantalla 1 — Inicio (portada + categorías + banner + novedades)
+function vistaInicio(){
+  const c = estado.config;
+  let lista = productosDe('Novedades'), titulo = 'Novedades';
+  if (!estado.cargando && !lista.length){ lista = estado.productos; titulo = 'Catálogo'; }
+  let contenido;
+  if (estado.cargando) contenido = skeletonTarjetas(3, false);
+  else if (estado.error) contenido = errorHTML();
+  else contenido = lista.length ? `<div class="grilla">${lista.map(tarjetaHTML).join('')}</div>` : vacioHTML('Todavía no hay productos cargados.');
+
+  const banner = estado.cargando || estado.error ? '' : `
+    <a class="banner ${c.bannerImagen ? '' : 'sin-foto'}" href="#categoria/Novedades">
+      ${c.bannerImagen ? `<img src="${esc(c.bannerImagen)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('sin-foto');this.remove()">` : ''}
+      <div class="banner-capa">
+        <span class="et et-coleccion">NUEVA COLECCIÓN</span>
+        ${c.bannerTexto ? `<p class="banner-texto">${esc(c.bannerTexto)}</p>` : ''}
+      </div>
+    </a>`;
+
+  // La portada (#portada) ya no se arma acá: está fija en el HTML, arriba del header.
+  return `
+  <div class="contenedor" id="catalogo">
+    ${estado.error ? '' : categoriasHTML('Novedades')}
+    ${banner}
+    <div class="seccion-titulo"><h2>${titulo}</h2>${estado.cargando || estado.error ? '' : `<small>${lista.length} ${lista.length === 1 ? 'producto' : 'productos'}</small>`}</div>
+    ${contenido}
+  </div>`;
+}
+
+// Pantalla 2 — Categoría (filtro de material + tarjetas compactas)
+function vistaCategoria(nombre){
+  const cat = estado.categorias.find(c => normalizar(c.nombre) === normalizar(nombre));
+  const titulo = cat ? cat.nombre : nombre;
+  if (estado.cargando) return `<div class="contenedor">${categoriasHTML(nombre)}<div class="filtros"><h2>${esc(titulo)}</h2></div>${skeletonTarjetas(4, true)}</div>`;
+  if (estado.error) return `<div class="contenedor" style="padding-top:20px">${errorHTML()}</div>`;
+
+  const base = productosDe(titulo);
+  const materiales = [...new Set(base.map(p => p.material).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es'));
+  if (estado.material && !materiales.some(m => normalizar(m) === normalizar(estado.material))) estado.material = '';
+  const lista = estado.material ? base.filter(p => normalizar(p.material) === normalizar(estado.material)) : base;
+
+  return `<div class="contenedor">
+    ${categoriasHTML(titulo)}
+    <div class="filtros">
+      <h2>${esc(titulo)}</h2>
+      ${materiales.length ? `<label class="select-caja"><span class="sr">Filtrar por material</span>
+        <select id="filtro-material">
+          <option value="">Material: Todos</option>
+          ${materiales.map(m => `<option value="${esc(m)}" ${normalizar(m) === normalizar(estado.material) ? 'selected' : ''}>Material: ${esc(m)}</option>`).join('')}
+        </select>${ICONO.chevron}</label>` : ''}
+    </div>
+    ${lista.length ? `<div class="grilla">${lista.map(compactaHTML).join('')}</div>` : vacioHTML()}
+  </div>`;
+}
+
+// Resultados del buscador
+function vistaBusqueda(){
+  const q = normalizar(estado.busqueda);
+  if (estado.cargando) return `<div class="contenedor" style="padding-top:18px">${skeletonTarjetas(3, true)}</div>`;
+  if (estado.error) return `<div class="contenedor" style="padding-top:20px">${errorHTML()}</div>`;
+  const lista = estado.productos.filter(p => normalizar(p.nombre).includes(q));
+  return `<div class="contenedor" style="padding-top:18px">
+    <div class="seccion-titulo"><h2>Resultados para “${esc(estado.busqueda.trim())}”</h2><small>${lista.length}</small></div>
+    ${lista.length ? `<div class="grilla">${lista.map(compactaHTML).join('')}</div>` : vacioHTML('Probá con otra palabra, por ejemplo “aros” o “collar”.')}
+  </div>`;
+}
+
+// Pantalla 3 — Detalle del producto
+function vistaProducto(id){
+  if (estado.cargando){
+    return `<div class="contenedor detalle"><div class="sk" style="aspect-ratio:1;border-radius:var(--radio)"></div>
+      <div class="d-info"><div class="sk sk-linea" style="height:30px;width:75%"></div><div class="sk sk-linea" style="height:24px;width:35%"></div>
+      <div class="sk" style="height:60px"></div><div class="sk sk-linea"></div><div class="sk sk-linea"></div></div></div>`;
+  }
+  if (estado.error) return `<div class="contenedor" style="padding-top:20px">${errorHTML()}</div>`;
+  const p = estado.productos.find(x => String(x.id) === String(id));
+  if (!p) return `<div class="contenedor" style="padding-top:20px">${estadoHTML('Este producto ya no está disponible',
+    'Puede que lo hayamos sacado del catálogo. ¡Mirá todo lo que hay!', '<a class="btn" href="#categoria/Todo">Ver catálogo</a>')}</div>`;
+
+  document.title = `${p.nombre} — Bisutería María Padilla`;
+  return `<div class="contenedor detalle ${p.disponible ? '' : 'agotado'}">
+    ${galeriaHTML(p, 'detalle')}
+    <div class="d-info">
+      ${p.disponible ? '' : '<div class="etiquetas"><span class="et et-agotado">Sin stock</span></div>'}
+      <h1 class="d-nombre">${esc(p.nombre)}</h1>
+      <div class="d-precio">${precioTexto(p)}</div>
+      ${p.material || p.materialDetalle ? `<div class="d-material">
+        ${p.material ? `<span class="et et-material">${esc(p.material)}</span>` : ''}
+        ${p.materialDetalle ? `<p>${esc(p.materialDetalle)}</p>` : ''}
+      </div>` : ''}
+      ${p.caracteristicas.length ? `<h2 class="d-sub">Características</h2>
+        <ul class="d-caracts">${p.caracteristicas.map(c => `<li><span class="ico-mini">${ICONO.diamante}</span><span>${esc(c)}</span></li>`).join('')}</ul>` : ''}
+    </div>
+  </div>
+  <div class="barra-pedido">
+    <div class="contenedor">
+      ${p.disponible
+        ? `<a class="btn btn-ancho" href="${esc(linkWA(mensajeProducto(p)))}" target="_blank" rel="noopener">${ICONO.wa}<span>Pedir por WhatsApp</span></a>`
+        : `<span class="btn btn-ancho deshabilitado">Sin stock por ahora</span>`}
+      <p>${esc(estado.config.envios || CONFIG.TEXTO_ENVIOS)}</p>
+    </div>
+  </div>`;
+}
+
+/* ======================================================================
+   RUTAS (cada pantalla tiene su link: #inicio, #categoria/Aros, #producto/12)
+   ====================================================================== */
+function leerRuta(){
+  let h = location.hash.replace(/^#\/?/, '');
+  try { h = decodeURIComponent(h); } catch {}
+  const [tipo, ...resto] = h.split('/');
+  const valor = resto.join('/');
+  if (tipo === 'producto' && valor) return { tipo:'producto', valor };
+  if (tipo === 'categoria' && valor) return { tipo:'categoria', valor };
+  return { tipo:'inicio', valor:'' };
+}
+
+function render(){
+  const ruta = leerRuta();
+  const enDetalle = ruta.tipo === 'producto';
+  $('#hdr-principal').classList.toggle('oculto', enDetalle);
+  // La portada va siempre arriba (inicio, categorías y búsqueda); solo se oculta en el detalle,
+  // que tiene su propio header (flecha · marca · corazón)
+  $('#portada').classList.toggle('oculto', enDetalle);
+  actualizarMarcaHeader();
+  if (!enDetalle) ajustarMensaje($('#hdr-msjs').lastElementChild);   // re-ajusta el tamaño al volver del detalle
+  $('#hdr-detalle').classList.toggle('oculto', !enDetalle);
+  document.body.classList.toggle('en-detalle', enDetalle);
+  if (!enDetalle) document.title = 'Bisutería María Padilla';
+
+  if (!enDetalle && estado.busqueda.trim()) app.innerHTML = vistaBusqueda();
+  else if (enDetalle) app.innerHTML = vistaProducto(ruta.valor);
+  else if (ruta.tipo === 'categoria') app.innerHTML = vistaCategoria(ruta.valor);
+  else app.innerHTML = vistaInicio();
+
+  // Corazón del header del detalle
+  const fd = $('#fav-detalle');
+  fd.dataset.id = enDetalle ? ruta.valor : '';
+  const on = enDetalle && esFavorito(ruta.valor);
+  fd.classList.toggle('activo', on); fd.setAttribute('aria-pressed', on);
+
+  activarGalerias();
+  // En la fila de categorías, se asegura que la activa quede visible
+  const activa = $('.cat.activa');
+  // (solo mueve la fila de categorías de costado; scrollIntoView movía toda la página hacia abajo)
+  if (activa && ruta.tipo === 'categoria'){
+    const fila = activa.parentElement;
+    fila.scrollLeft = activa.offsetLeft - fila.offsetLeft - (fila.clientWidth - activa.offsetWidth) / 2;
+  }
+}
+
+// Al cambiar de pantalla: guarda el scroll de la anterior y lo recupera al volver desde un producto
+let navegoDentro = false;
+window.addEventListener('hashchange', () => {
+  const anterior = estado.rutaAnterior;
+  if (anterior) estado.scrolls[anterior] = window.scrollY;
+  const actual = location.hash || '#inicio';
+  const veniaDeProducto = (anterior || '').startsWith('#producto/');
+  if (!veniaDeProducto) estado.material = '';   // al volver de un producto se mantiene el filtro
+  estado.rutaAnterior = actual;
+  navegoDentro = true;
+  render();
+  if (veniaDeProducto && estado.scrolls[actual] != null) window.scrollTo(0, estado.scrolls[actual]);
+  else window.scrollTo(0, 0);
+});
+
+/* ======================================================================
+   MIS FAVORITOS Y CONSULTA MÚLTIPLE POR WHATSAPP
+   ====================================================================== */
+function actualizarFavoritos(){
+  // El número cuenta TODOS los favoritos guardados (también los sin stock o borrados de la planilla)
+  const cont = $('#contador-favoritos');
+  const cant = estado.favoritos.length;
+  cont.textContent = cant; cont.classList.toggle('oculto', !cant);
+
+  const lista = $('#pfav-lista'), pie = $('#pfav-pie');
+  if (!cant){
+    lista.innerHTML = `<div class="pfav-vacia">${ICONO.corazon}<p>Todavía no guardaste favoritos. Tocá el ♡ en los productos que te gusten.</p></div>`;
+    pie.innerHTML = '';
+    return;
+  }
+  // "Ya no disponible" solo se decide si la planilla cargó bien (si falló, no se marca nada como borrado)
+  const planillaOK = !estado.cargando && !estado.error;
+  const items = estado.favoritos.map(id => {
+    const p = estado.productos.find(x => String(x.id) === id);
+    const d = favDatos[id] || {};
+    return p
+      ? { id, p, nombre: p.nombre, precio: precioTexto(p), imagen: p.imagenes[0], tipo: p.disponible ? 'ok' : 'sin-stock' }
+      : { id, p: null, nombre: d.nombre || 'Producto guardado', precio: d.nombre ? precioTexto({ precio: d.precio ?? null }) : '',
+          imagen: d.imagen, tipo: planillaOK ? 'borrado' : 'pendiente' };
+  });
+  lista.innerHTML = items.map(it => {
+    const link = it.p ? `href="#producto/${encodeURIComponent(it.id)}" data-accion="cerrar-favoritos"` : '';
+    const foto = imgHTML(it.imagen, it.nombre);
+    const etiqueta = it.tipo === 'sin-stock' ? 'Sin stock' : it.tipo === 'borrado' ? 'Ya no disponible' : '';
+    return `
+    <div class="b-item ${it.tipo === 'ok' ? '' : 'agotada'}">
+      ${it.p ? `<a class="b-foto" ${link}>${foto}</a>` : `<div class="b-foto">${foto}</div>`}
+      <div>
+        ${it.p ? `<a class="b-nombre" ${link}>${esc(it.nombre)}</a>` : `<span class="b-nombre">${esc(it.nombre)}</span>`}
+        ${it.precio ? `<div class="b-precio">${esc(it.precio)}</div>` : ''}
+        ${etiqueta ? `<span class="et et-agotado" style="margin-top:4px">${etiqueta}</span>` : ''}
+        <div class="b-acciones">
+          ${it.tipo === 'ok' ? `<a class="btn btn-chico" href="${esc(linkWA(mensajeProducto(it.p)))}" target="_blank" rel="noopener">${ICONO.wa}<span>Consultar por WhatsApp</span></a>` : ''}
+          <button class="b-quitar" data-accion="fav" data-id="${esc(it.id)}" aria-label="Quitar ${esc(it.nombre)} de favoritos">Quitar</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+
+  // Un solo mensaje con todos los favoritos disponibles (sin totales: todo se consulta por WhatsApp)
+  const disponibles = items.filter(it => it.tipo === 'ok').map(it => it.p);
+  const msg = `${CONFIG.SALUDO} Me interesan estos productos:\n\n` +
+    disponibles.map(p => `• ${p.nombre} – ${precioTexto(p)} – ${linkProducto(p)}`).join('\n');
+  pie.innerHTML = `
+    ${disponibles.length
+      ? `<a class="btn btn-ancho" href="${esc(linkWA(msg))}" target="_blank" rel="noopener">${ICONO.wa}<span>Consultar todos por WhatsApp</span></a>`
+      : `<span class="btn btn-ancho deshabilitado">${planillaOK ? 'Tus favoritos no están disponibles ahora' : estado.error ? 'No se pudo cargar el catálogo' : 'Cargando productos…'}</span>`}`;
+}
+function abrirFavoritos(){ actualizarFavoritos(); document.body.classList.add('favoritos-abierto'); $('#pfav').setAttribute('aria-hidden', 'false'); $('#btn-cerrar-favoritos').focus({ preventScroll:true }); }
+function cerrarFavoritos(){ document.body.classList.remove('favoritos-abierto'); $('#pfav').setAttribute('aria-hidden', 'true'); }
+
+/* ======================================================================
+   BUSCADOR
+   ====================================================================== */
+function abrirBuscador(){
+  $('#buscador').classList.remove('oculto');
+  $('#btn-buscar').setAttribute('aria-expanded', 'true');
+  $('#input-buscar').focus({ preventScroll:true });   // sin mover la página (la portada queda a la vista)
+}
+function cerrarBuscador(){
+  $('#buscador').classList.add('oculto');
+  $('#btn-buscar').setAttribute('aria-expanded', 'false');
+  $('#input-buscar').value = '';
+  if (estado.busqueda){ estado.busqueda = ''; render(); }
+}
+
+/* ======================================================================
+   EVENTOS
+   ====================================================================== */
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-accion]');
+  if (!el) return;
+  const accion = el.dataset.accion;
+  if (accion === 'fav'){ e.preventDefault(); if (el.dataset.id) alternarFavorito(el.dataset.id); }
+  else if (accion === 'reintentar') cargarDatos();
+  else if (accion === 'cerrar-favoritos') cerrarFavoritos();
+});
+// Clic en un producto desde el buscador: cierra la búsqueda al entrar al detalle
+app.addEventListener('click', e => {
+  if (estado.busqueda && e.target.closest('a[href^="#producto/"]')){
+    estado.busqueda = ''; $('#input-buscar').value = ''; $('#buscador').classList.add('oculto');
+  }
+});
+app.addEventListener('change', e => {
+  if (e.target.id === 'filtro-material'){ estado.material = e.target.value; render(); }
+});
+$('#btn-buscar').addEventListener('click', () => $('#buscador').classList.contains('oculto') ? abrirBuscador() : cerrarBuscador());
+$('#btn-cerrar-busqueda').addEventListener('click', cerrarBuscador);
+$('#input-buscar').addEventListener('input', e => {
+  estado.busqueda = e.target.value;
+  render();
+  window.scrollTo(0, 0);
+});
+$('#btn-favoritos').addEventListener('click', abrirFavoritos);
+$('#btn-cerrar-favoritos').addEventListener('click', cerrarFavoritos);
+$('#velo').addEventListener('click', cerrarFavoritos);
+document.addEventListener('keydown', e => {
+  if (visorAbierto()){
+    if (e.key === 'Escape') cerrarVisor();
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight'){
+      const gal = $('#visor-gal .gal');
+      if (gal && gal.mover){ e.preventDefault(); gal.mover(e.key === 'ArrowLeft' ? -1 : 1); }
+    }
+    return;
+  }
+  if (e.key === 'Escape'){ cerrarFavoritos(); }
+});
+$('#visor-cerrar').addEventListener('click', () => cerrarVisor());
+// Flecha de volver: si vino navegando por la página, vuelve atrás (mismo lugar); si no, al inicio
+$('#btn-volver').addEventListener('click', () => {
+  if (navegoDentro && history.length > 1) history.back();
+  else location.hash = '#inicio';
+});
+
+/* ======================================================================
+   DATOS GLOBALES DEL FOOTER Y ARRANQUE
+   ====================================================================== */
+// Muestra la marca en la barra cuando la portada no se ve (ya scrolleada o no está en esta pantalla)
+function actualizarMarcaHeader(){
+  const p = $('#portada');
+  const fuera = p.classList.contains('oculto') || p.getBoundingClientRect().bottom <= 0;
+  $('#hdr-principal').classList.toggle('con-marca', fuera);
+}
+window.addEventListener('scroll', actualizarMarcaHeader, { passive:true });
+// Además del scroll, se observa la portada: avisa siempre que entra o sale de la pantalla
+if ('IntersectionObserver' in window) new IntersectionObserver(actualizarMarcaHeader).observe($('#portada'));
+window.addEventListener('resize', actualizarMarcaHeader);
+
+/* Mensajes que rotan en la barra: uno por vez, cada 4 segundos */
+const barra = { mensajes: [], i: 0, timer: null };
+// Si el mensaje no entra, achica la letra hasta 10.5px; si igual no entra, se corta con "…" (nunca 2 renglones)
+function ajustarMensaje(el){
+  if (!el || !el.clientWidth) return;              // barra oculta (detalle): se ajusta al volver a mostrarse
+  let tam = 12; el.style.fontSize = tam + 'px';
+  while (el.scrollWidth > el.clientWidth && tam > 10.5){ tam -= .5; el.style.fontSize = tam + 'px'; }
+}
+function mostrarMensaje(texto, animar){
+  const caja = $('#hdr-msjs');
+  const nuevo = document.createElement('span');
+  nuevo.className = 'hdr-msj' + (animar ? ' entra' : '');
+  nuevo.textContent = texto;
+  const viejos = [...caja.children];
+  caja.appendChild(nuevo);
+  ajustarMensaje(nuevo);
+  if (!animar){ viejos.forEach(v => v.remove()); return; }
+  void nuevo.offsetWidth;                          // arranca la transición
+  nuevo.classList.remove('entra');
+  viejos.forEach(v => { v.classList.add('sale'); setTimeout(() => v.remove(), 600); });
+}
+function iniciarMensajesBarra(lista){
+  lista = lista && lista.length ? lista : [];
+  if (lista.join('|') === barra.mensajes.join('|') && $('#hdr-msjs').children.length) return;   // ya está andando
+  barra.mensajes = lista; barra.i = 0; clearInterval(barra.timer);
+  mostrarMensaje(lista[0] || '', false);
+  if (lista.length > 1) barra.timer = setInterval(() => {
+    barra.i = (barra.i + 1) % barra.mensajes.length;
+    mostrarMensaje(barra.mensajes[barra.i], true);
+  }, 4000);
+}
+window.addEventListener('resize', () => ajustarMensaje($('#hdr-msjs').lastElementChild));
+
+function aplicarConfigGlobal(){
+  const c = estado.config;
+  $('#portada-frase').textContent = c.frase || CONFIG.FRASE_PORTADA;
+  $('#pie-envios').textContent = c.envios || CONFIG.TEXTO_ENVIOS;
+  iniciarMensajesBarra(c.mensajes);
+  $('#pie-frase').textContent = c.frase || CONFIG.FRASE_PORTADA;
+  const wa = $('#pie-wa');
+  if (c.whatsapp){ wa.href = `https://wa.me/${c.whatsapp}`; wa.classList.remove('oculto'); }
+  const ig = instagramURL(c.instagram);
+  if (ig){
+    $('#pie-ig').href = ig; $('#pie-ig').classList.remove('oculto');
+    $('#pie-ig-txt').textContent = c.instagram.startsWith('@') ? c.instagram : 'Instagram';
+  }
+  actualizarFavoritos();
+}
+
+$('#path-wa').setAttribute('d', PATH_WA);
+$('#portada-separador').innerHTML = ICONO.diamante;
+$('#portada-frase').textContent = CONFIG.FRASE_PORTADA;
+$('#anio').textContent = new Date().getFullYear();
+estado.rutaAnterior = location.hash || '#inicio';
+armarConfig('');          // valores por defecto mientras carga
+cargarDatos();
+</script>
+</body>
+</html>
